@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243d">
+  <title>دفتر بيانات الأصدقاء</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="supabase.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">د</div>
+    <div><h1>دفتر بيانات الأصدقاء</h1><p>تسجيل بسيط ومتابعة فورية</p></div>
+    <button id="admin-open" class="ghost">لوحة التحكم</button>
+  </header>
+
+  <main class="wrap">
+    <section id="register-view" class="panel">
+      <div class="intro">
+        <span class="eyebrow">نموذج التسجيل</span>
+        <h2>سجّل بياناتك</h2>
+        <p>املأ البيانات التالية ثم اضغط إرسال. ستصل البيانات إلى مسؤول الدفتر.</p>
+      </div>
+      <form id="registration-form">
+        <label>الاسم الثلاثي<input name="full_name" autocomplete="name" required maxlength="120" placeholder="اكتب اسمك الثلاثي"></label>
+        <label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+        <label>العمر<input name="age" type="number" min="1" max="120" required placeholder="العمر"></label>
+        <label>العنوان<input name="address" required maxlength="250" placeholder="المحافظة / المنطقة / العنوان"></label>
+        <label>رقم الهاتف<input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="رقم الهاتف"></label>
+        <p class="privacy">لا نطلب كلمة مرور؛ هذا النموذج للتسجيل مرة واحدة ولا ينشئ حساب دخول. لا ترسل كلمات مرورك الشخصية في النماذج.</p>
+        <button class="primary" type="submit" id="submit-btn">إرسال البيانات</button>
+        <p id="form-message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="admin-view" class="panel hidden">
+      <div class="admin-head">
+        <div><span class="eyebrow">إدارة خاصة</span><h2>لوحة التحكم</h2><p>التسجيلات الجديدة تظهر تلقائيًا عند تفعيل الاتصال.</p></div>
+        <button id="back-btn" class="ghost">نموذج التسجيل</button>
+      </div>
+      <form id="login-form" class="login-row">
+        <label>البريد الإلكتروني للمسؤول<input name="email" type="email" required placeholder="بريد حساب المسؤول"></label>
+        <label>كلمة مرور المسؤول<input name="password" type="password" required placeholder="كلمة مرور حساب الإدارة"></label>
+        <button class="primary" type="submit">دخول</button>
+      </form>
+      <p id="login-message" class="message" role="status"></p>
+      <div id="dashboard" class="hidden">
+        <div class="stats"><div><strong id="count">0</strong><span>إجمالي المسجلين</span></div><div><strong class="live-dot">● مباشر</strong><span>تحديث فوري</span></div></div>
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="ابحث بالاسم أو الهاتف أو البريد">
+          <button id="export-btn" class="primary small">تصدير Excel / CSV</button>
+          <button id="logout-btn" class="ghost small">خروج</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>الاسم الثلاثي</th><th>البريد الإلكتروني</th><th>العمر</th><th>العنوان</th><th>رقم الهاتف</th><th>تاريخ التسجيل</th></tr></thead><tbody id="records"></tbody></table></div>
+        <p id="admin-message" class="message"></p>
+      </div>
+    </section>
+  </main>
+  <footer>دفتر بيانات الأصدقاء <span>•</span> احترم خصوصية بيانات أصدقائك</footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
